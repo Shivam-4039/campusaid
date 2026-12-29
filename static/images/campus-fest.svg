@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Spring culture fest</title>
+  <desc id="desc">Minimal campus courtyard illustration with a festival announcement.</desc>
+  <rect width="1200" height="675" fill="#ecebe7"/>
+  <path d="M0 510h1200v165H0z" fill="#d2d0c8"/>
+  <path d="M70 510V220l210-120 210 120v290" fill="#f8f7f3" stroke="#424644" stroke-width="8"/>
+  <path d="M130 270h72v92h-72zm118 0h72v92h-72zm118 0h72v92h-72z" fill="#abb5ad"/>
+  <path d="M520 510V300l165-102 165 102v210" fill="#e1dfd7" stroke="#424644" stroke-width="8"/>
+  <path d="M575 330h72v92h-72zm118 0h72v92h-72z" fill="#abb5ad"/>
+  <path d="M940 510V265h180v245" fill="#f8f7f3" stroke="#424644" stroke-width="8"/>
+  <path d="M980 300h44v55h-44zm65 0h44v55h-44zm-65 86h44v55h-44zm65 0h44v55h-44z" fill="#abb5ad"/>
+  <path d="m60 180 106-62 106 62m-35-20 89-52 89 52" fill="none" stroke="#79867d" stroke-width="10"/>
+  <rect x="778" y="58" width="350" height="112" rx="8" fill="#394c43"/>
+  <text x="812" y="105" fill="#f7f6f1" font-family="Arial,sans-serif" font-size="24" letter-spacing="5">ABC COLLEGE</text>
+  <text x="812" y="143" fill="#f7f6f1" font-family="Arial,sans-serif" font-size="22" letter-spacing="2">SPRING CULTURE FEST</text>
+  <circle cx="360" cy="500" r="37" fill="#b67c5d"/>
+  <path d="M325 540h70l18 108h-106z" fill="#62766b"/>
+  <circle cx="465" cy="503" r="34" fill="#d3a17b"/>
+  <path d="M430 540h70l21 108h-112z" fill="#7b6d59"/>
+  <circle cx="560" cy="502" r="34" fill="#8d6856"/>
+  <path d="M526 540h69l20 108h-110z" fill="#a2aaa0"/>
+</svg>

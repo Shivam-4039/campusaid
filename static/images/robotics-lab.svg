@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Robotics lab demonstration</title>
+  <desc id="desc">Editorial illustration of a student-built robot on a laboratory workbench.</desc>
+  <rect width="1200" height="675" fill="#e9e9e5"/>
+  <rect x="72" y="64" width="1056" height="547" rx="16" fill="#f7f7f3" stroke="#4b514f" stroke-width="6"/>
+  <path d="M120 467h960v35H120z" fill="#737e78"/>
+  <path d="M178 502v77m840-77v77" stroke="#737e78" stroke-width="16"/>
+  <path d="M162 187h237v247H162zM800 187h237v247H800z" fill="#dce2df" stroke="#7d8983" stroke-width="6"/>
+  <path d="M193 218h175v124H193zm638 0h175v124H831z" fill="#abb9b2"/>
+  <path d="m531 281 55-55 55 55v143H531z" fill="#aebbc3" stroke="#40515a" stroke-width="8"/>
+  <circle cx="559" cy="301" r="12" fill="#34444c"/>
+  <circle cx="613" cy="301" r="12" fill="#34444c"/>
+  <path d="M554 346h64m-49 57h35" stroke="#53636b" stroke-width="8" stroke-linecap="round"/>
+  <path d="m531 348-82 56m192-56 82 56" stroke="#687b83" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="442" cy="410" r="17" fill="#687b83"/>
+  <circle cx="732" cy="410" r="17" fill="#687b83"/>
+  <text x="126" y="132" fill="#34434a" font-family="Arial,sans-serif" font-size="28" letter-spacing="5">STUDENT MAKERS LAB</text>
+  <text x="803" y="541" fill="#59645f" font-family="Arial,sans-serif" font-size="22" letter-spacing="3">ROBOTICS DEMO</text>
+</svg>

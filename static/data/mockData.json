@@ -1,0 +1,202 @@
+{
+  "colleges": {
+    "abc_college": {
+      "stories": [
+        {"id":"abc-admin","name":"Campus Office","kind":"admin","collegeId":"abc_college","label":"Office","initials":"CO","color":"teal","text":"The semester resource fair opens this Friday in the student center."},
+        {"id":"abc-makers","name":"Makers Society","kind":"club","collegeId":"abc_college","label":"Club","initials":"MS","color":"blue","text":"Open studio is on Thursday. Bring a project or an idea."},
+        {"id":"abc-culture","name":"Campus Culture Club","kind":"club","collegeId":"abc_college","label":"Club","initials":"CC","color":"gold","text":"Sign-ups are open for the spring showcase."},
+        {"id":"partner-design","name":"Northstar University","kind":"partner","collegeId":"xyz_institute","label":"Partner campus","initials":"NU","color":"violet","text":"Students are hosting a cross-campus portfolio review."},
+        {"id":"company-northstar","name":"Northstar Labs","kind":"company","collegeId":"all","label":"Verified company","initials":"NL","color":"slate","text":"Applications are open for the summer product internship."}
+      ],
+      "posts": [
+        {"id":"abc-post-1","author":"Maya Example","role":"Student","collegeId":"abc_college","university":"ABC College","category":"Campus Life","time":"18 min ago","text":"The peer study room in the library is open until 9 PM this week. There are extra whiteboards on the second floor.","likes":18,"comments":[{"author":"Alex Example","text":"Thanks for sharing. Is booking required?"},{"author":"Riley Sample","text":"No booking needed before 6 PM."}]},
+        {"id":"abc-post-2","author":"Jordan Sample","role":"Faculty","collegeId":"abc_college","university":"ABC College","category":"Internships","time":"1 hr ago","mediaTitle":"Careers Clinic","mediaMeta":"RESUME REVIEW - WEDNESDAY","text":"The campus careers team is hosting a resume review session on Wednesday. Bring a draft and one role you are interested in.","likes":32,"comments":[{"author":"Casey Example","text":"Will there be time for portfolio feedback too?"}]},
+        {"id":"abc-post-3","author":"Campus Office","role":"University Office","collegeId":"abc_college","university":"ABC College","category":"University Notices","time":"3 hrs ago","text":"The Student Grievance Portal is available for academic and campus-service concerns. The office can help students find the right submission category.","likes":9,"comments":[]},
+        {"id":"abc-post-4","author":"Taylor Sample","role":"Student","collegeId":"abc_college","university":"ABC College","category":"Startups","time":"Yesterday","mediaTitle":"Shared Notes Exchange","mediaMeta":"STUDENT STARTUP - PITCH PREVIEW","verified":true,"text":"A few of us are prototyping a shared notes exchange for study groups. Looking for a designer who wants to help shape an early version.","likes":24,"comments":[{"author":"Maya Example","text":"I would love to hear more about this."}]},
+        {"id":"abc-post-5","author":"Campus Culture Club","role":"Club","collegeId":"abc_college","university":"ABC College","category":"Campus Life","time":"Yesterday","mediaTitle":"Spring Culture Fest","mediaMeta":"CAMPUS EVENT - STUDENT SHOWCASE","image":"/static/images/campus-fest.svg","imageAlt":"Editorial illustration for the ABC College spring culture festival","text":"Student performers, makers, and campus clubs will share the courtyard for the spring culture festival. Volunteer sign-ups are open this week.","likes":36,"comments":[]},
+        {"id":"partner-post-1","author":"Northstar Labs","role":"Verified Company","collegeId":"all","university":"Northstar Labs","category":"Off-Campus Drives","time":"2 hrs ago","mediaType":"video","mediaTitle":"Product Internship","mediaMeta":"NORTHSTAR LABS - APPLICATIONS OPEN","verified":true,"text":"Applications are open for a summer product internship. The program includes a mentor, a scoped project, and a final presentation. Applications close next month.","likes":41,"comments":[{"author":"Morgan Example","text":"Is this open to students from partner universities?"}]},
+        {"id":"partner-post-2","author":"Northstar University","role":"University Office","collegeId":"xyz_institute","university":"Northstar University","category":"Campus Life","time":"5 hrs ago","text":"Our student design group is organizing a remote portfolio exchange with partner campuses next week.","likes":16,"comments":[]}
+      ],
+      "people": [
+        {"id":"abc-alex","name":"Alex Example","handle":"@alex.example","role":"Student","department":"Computer Science · Year 2","campusId":"ABC-STU-0412","email":"alex.example@demo.campusaid.edu","academicStanding":"Good standing","followerCount":18,"followingCount":23},
+        {"id":"abc-jordan","name":"Jordan Sample","handle":"@jordan.sample","role":"Faculty","department":"Computer Science · Faculty","campusId":"ABC-FAC-0084","email":"jordan.sample@demo.campusaid.edu","academicStanding":"Faculty · Active appointment","followerCount":34,"followingCount":27},
+        {"id":"abc-riya","name":"Riya Demo","handle":"@riya.demo","role":"Student","department":"Computer Science · Year 2","campusId":"ABC-STU-0237","email":"riya.demo@demo.campusaid.edu","academicStanding":"Good standing","followerCount":16,"followingCount":21,"followsCurrentUser":true},
+        {"id":"abc-kabir","name":"Kabir Sample","handle":"@kabir.sample","role":"Student","department":"Economics · Year 3","campusId":"ABC-STU-0319","email":"kabir.sample@demo.campusaid.edu","academicStanding":"Good standing","followerCount":12,"followingCount":18},
+        {"id":"abc-meera","name":"Meera Example","handle":"@meera.example","role":"Faculty","department":"Student Success · Faculty","campusId":"ABC-FAC-0112","email":"meera.example@demo.campusaid.edu","academicStanding":"Faculty · Active appointment","followerCount":29,"followingCount":32,"followsCurrentUser":true}
+      ],
+      "deadlines": [
+        {"id":"abc-deadline-1","title":"Semester fee payment","date":"15th","month":"JUN","detail":"Late fee applies after the due date."},
+        {"id":"abc-deadline-2","title":"Scholarship applications","date":"21st","month":"JUN","detail":"Submit your latest academic record."},
+        {"id":"abc-deadline-3","title":"Internal assessment window","date":"28th","month":"JUN","detail":"Check your department timetable."}
+      ],
+      "drives": [
+        {"id":"drive-1","company":"Northstar Labs","role":"Product Intern","location":"Hybrid · 12 weeks","type":"Internship"},
+        {"id":"drive-2","company":"Fieldnote Studio","role":"Design Associate","location":"Remote · Entry level","type":"Open role"}
+      ],
+      "clubs": [
+        {"id":"club-makers","name":"Makers Society","members":"128 members","initials":"MS","color":"blue"},
+        {"id":"club-wellbeing","name":"Wellbeing Circle","members":"86 members","initials":"WC","color":"teal"},
+        {"id":"club-founders","name":"Student Founders","members":"64 members","initials":"SF","color":"gold"}
+      ],
+      "classroom": {
+        "members": [
+          {"name":"Maya Example","role":"Student"},
+          {"name":"Jordan Sample","role":"Faculty"},
+          {"name":"Riley Sample","role":"Student"},
+          {"name":"Casey Example","role":"Student"}
+        ],
+        "subjects": [
+          {
+            "id":"cs-301",
+            "name":"CS-301 Data Structures",
+            "facultyNames":["Jordan Sample"],
+            "channels":[
+              {"id":"abc-cs301-general","name":"general","topic":"Questions and discussion for Data Structures.","unread":2,"messages":[
+                {"id":"abc-cs301-g-1","author":"Maya Example","role":"Student","createdAt":"2026-12-27T09:20:00Z","text":"I finished the linked-list exercise. The pointer diagram in the lecture notes helped clarify the insert case.","upvotes":3,"voters":[],"replies":[{"id":"abc-cs301-g-1-r1","author":"Riley Sample","role":"Student","createdAt":"2026-12-27T09:34:00Z","text":"The same approach works for deletion if you update the previous node first."}]},
+                {"id":"abc-cs301-g-2","author":"Jordan Sample","role":"Faculty","createdAt":"2026-12-27T09:42:00Z","text":"For tomorrow, focus on tracing insert and delete operations by hand before coding them.","upvotes":5,"voters":[],"replies":[]}
+              ]},
+              {"id":"abc-cs301-announcements","name":"announcements","type":"read_only","topic":"Official course updates and schedule changes.","unread":1,"messages":[
+                {"id":"abc-cs301-a-1","author":"Jordan Sample","role":"Faculty","createdAt":"2026-12-27T08:00:00Z","text":"Lab groups will use the updated graph traversal worksheet. Please bring a laptop to your scheduled session.","pinned":true,"upvotes":4,"voters":[],"replies":[]}
+              ]},
+              {"id":"abc-cs301-assignments","name":"assignments","topic":"Assignment questions, clarifications, and due dates.","unread":0,"messages":[]},
+              {"id":"abc-cs301-resources","name":"resources","topic":"Share course notes and useful references.","unread":0,"messages":[]}
+            ]
+          },
+          {
+            "id":"cs-304",
+            "name":"CS-304 Operating Systems",
+            "facultyNames":["Jordan Sample"],
+            "channels":[
+              {"id":"abc-cs304-general","name":"general","topic":"Questions and discussion for Operating Systems.","unread":0,"messages":[
+                {"id":"abc-cs304-g-1","author":"Casey Example","role":"Student","createdAt":"2026-12-26T12:10:00Z","text":"Does anyone have a concise explanation of the difference between a process and a thread?","upvotes":2,"voters":[],"replies":[{"id":"abc-cs304-g-1-r1","author":"Jordan Sample","role":"Faculty","createdAt":"2026-12-26T12:28:00Z","text":"A process has its own address space; threads share the process address space while keeping separate execution state."}]},
+                {"id":"abc-cs304-g-2","author":"Casey Example","role":"Student","createdAt":"2026-12-26T12:33:00Z","text":"That distinction makes the scheduling examples much easier to follow.","upvotes":1,"voters":[],"replies":[]}
+              ]},
+              {"id":"abc-cs304-announcements","name":"announcements","type":"read_only","topic":"Official course updates and schedule changes.","unread":0,"messages":[]},
+              {"id":"abc-cs304-assignments","name":"assignments","topic":"Assignment questions, clarifications, and due dates.","unread":0,"messages":[]},
+              {"id":"abc-cs304-resources","name":"resources","topic":"Share course notes and useful references.","unread":0,"messages":[]}
+            ]
+          },
+          {
+            "id":"ma-201",
+            "name":"MA-201 Linear Algebra",
+            "channels":[
+              {"id":"abc-ma201-general","name":"general","topic":"Questions and discussion for Linear Algebra.","unread":0,"messages":[
+                {"id":"abc-ma201-g-1","author":"Riley Sample","role":"Student","createdAt":"2026-12-25T10:05:00Z","text":"I am comparing row reduction with the inverse-matrix method for the review problems. Which method should we show?","upvotes":0,"voters":[],"replies":[]}
+              ]},
+              {"id":"abc-ma201-announcements","name":"announcements","type":"read_only","topic":"Official course updates and schedule changes.","unread":0,"messages":[]},
+              {"id":"abc-ma201-assignments","name":"assignments","topic":"Assignment questions, clarifications, and due dates.","unread":0,"messages":[]},
+              {"id":"abc-ma201-resources","name":"resources","topic":"Share course notes and useful references.","unread":0,"messages":[]}
+            ]
+          }
+        ],
+        "groups":[
+          {"id":"abc-hackathon-team","name":"hackathon-team","creator":"Maya Example","creatorRole":"Student","topic":"Plan the campus accessibility prototype.","unread":3,"messages":[
+            {"id":"abc-hack-1","author":"Maya Example","role":"Student","createdAt":"2026-12-27T14:10:00Z","text":"I drafted the project scope and split the first tasks into map data, route testing, and interface review.","upvotes":2,"voters":[],"replies":[]}
+          ]},
+          {"id":"abc-placement-prep","name":"placement-prep","creator":"Alex Example","creatorRole":"Student","topic":"Peer practice for interviews and applications.","unread":0,"messages":[]},
+          {"id":"abc-robotics-club","name":"robotics-club","creator":"Jordan Sample","creatorRole":"Faculty","topic":"Build sessions, component notes, and club updates.","unread":1,"messages":[
+            {"id":"abc-robotics-1","author":"Jordan Sample","role":"Faculty","createdAt":"2026-12-26T16:00:00Z","text":"The club workbench is available after class on Thursday. Add your component requests to the shared list.","pinned":true,"upvotes":1,"voters":[],"replies":[]}
+          ]}
+        ]
+      }
+    },
+    "xyz_institute": {
+      "stories": [
+        {"id":"xyz-admin","name":"Institute Office","kind":"admin","collegeId":"xyz_institute","label":"Office","initials":"IO","color":"teal","text":"The student research showcase is accepting project submissions."},
+        {"id":"xyz-robotics","name":"Robotics Circle","kind":"club","collegeId":"xyz_institute","label":"Club","initials":"RC","color":"blue","text":"Prototype night is open to new members this weekend."},
+        {"id":"xyz-literature","name":"Literature Forum","kind":"club","collegeId":"xyz_institute","label":"Club","initials":"LF","color":"gold","text":"Join the open reading room on Wednesday afternoon."},
+        {"id":"partner-abc","name":"ABC College","kind":"partner","collegeId":"abc_college","label":"Partner campus","initials":"AC","color":"violet","text":"The student research group is sharing an open project showcase."},
+        {"id":"company-northstar","name":"Northstar Labs","kind":"company","collegeId":"all","label":"Verified company","initials":"NL","color":"slate","text":"Applications are open for the summer product internship."}
+      ],
+      "posts": [
+        {"id":"xyz-post-1","author":"Sam Example","role":"Student","collegeId":"xyz_institute","university":"XYZ Institute of Technology","category":"Campus Life","time":"22 min ago","text":"The project lab has a few open collaboration tables this afternoon. Please leave shared equipment ready for the next group.","likes":21,"comments":[{"author":"Avery Sample","text":"Good to know, thank you."}]},
+        {"id":"xyz-post-2","author":"Jordan Sample","role":"Faculty","collegeId":"xyz_institute","university":"XYZ Institute of Technology","category":"Internships","time":"1 hr ago","mediaTitle":"Alumni Career Panel","mediaMeta":"CAREER DEVELOPMENT - NEXT WEEK","image":"/static/images/internship-drive.svg","imageAlt":"Editorial banner for a campus career and internship drive","text":"The careers office is collecting student questions for next week's alumni panel on early-career engineering roles.","likes":28,"comments":[{"author":"Sam Example","text":"Will the session be recorded?"}]},
+        {"id":"xyz-post-3","author":"Institute Office","role":"University Office","collegeId":"xyz_institute","university":"XYZ Institute of Technology","category":"University Notices","time":"4 hrs ago","text":"The XYZ Connect app is the current channel for submitting campus service requests and grievances.","likes":12,"comments":[]},
+        {"id":"xyz-post-4","author":"Lee Sample","role":"Student","collegeId":"xyz_institute","university":"XYZ Institute of Technology","category":"Startups","time":"Yesterday","mediaTitle":"Accessible Campus Map","mediaMeta":"STUDENT STARTUP - PROJECT PITCH","verified":true,"text":"We are building a campus map that highlights accessible routes and quiet study spaces. Looking for students to test the first version.","likes":19,"comments":[{"author":"Sam Example","text":"I can help with accessibility testing."}]},
+        {"id":"xyz-post-5","author":"Institute Student Council","role":"Student Council","collegeId":"xyz_institute","university":"XYZ Institute of Technology","category":"Campus Life","time":"Yesterday","mediaTitle":"Innovation Week","mediaMeta":"CAMPUS FEST - EXHIBITS AND TALKS","image":"/static/images/robotics-lab.svg","imageAlt":"Editorial illustration of a student robotics lab demonstration","text":"Student teams will present prototypes, research posters, and community projects during Innovation Week. The open showcase begins Thursday afternoon.","likes":29,"comments":[]},
+        {"id":"partner-post-1","author":"Northstar Labs","role":"Verified Company","collegeId":"all","university":"Northstar Labs","category":"Off-Campus Drives","time":"2 hrs ago","mediaType":"video","mediaTitle":"Product Internship","mediaMeta":"NORTHSTAR LABS - APPLICATIONS OPEN","verified":true,"text":"Applications are open for a summer product internship. The program includes a mentor, a scoped project, and a final presentation. Applications close next month.","likes":41,"comments":[{"author":"Morgan Example","text":"Is this open to students from partner universities?"}]},
+        {"id":"partner-post-2","author":"ABC College","role":"University Office","collegeId":"abc_college","university":"ABC College","category":"Campus Life","time":"5 hrs ago","text":"Our student research group is sharing an open project showcase with partner campuses later this month.","likes":16,"comments":[]}
+      ],
+      "people": [
+        {"id":"xyz-sam","name":"Alex Example","handle":"@alex.example","role":"Student","department":"Computer Science · Year 2","campusId":"XYZ-STU-0412","email":"alex.example@demo.campusaid.edu","academicStanding":"Good standing","followerCount":22,"followingCount":25},
+        {"id":"xyz-jordan","name":"Jordan Sample","handle":"@jordan.sample","role":"Faculty","department":"Computer Science · Faculty","campusId":"XYZ-FAC-0084","email":"jordan.sample@demo.campusaid.edu","academicStanding":"Faculty · Active appointment","followerCount":37,"followingCount":29},
+        {"id":"xyz-riya","name":"Riya Demo","handle":"@riya.demo","role":"Student","department":"Computer Science · Year 2","campusId":"XYZ-STU-0237","email":"riya.demo@demo.campusaid.edu","academicStanding":"Good standing","followerCount":18,"followingCount":22,"followsCurrentUser":true},
+        {"id":"xyz-kabir","name":"Kabir Sample","handle":"@kabir.sample","role":"Student","department":"Electrical Engineering · Year 3","campusId":"XYZ-STU-0319","email":"kabir.sample@demo.campusaid.edu","academicStanding":"Good standing","followerCount":14,"followingCount":19},
+        {"id":"xyz-meera","name":"Meera Example","handle":"@meera.example","role":"Faculty","department":"Student Success · Faculty","campusId":"XYZ-FAC-0112","email":"meera.example@demo.campusaid.edu","academicStanding":"Faculty · Active appointment","followerCount":31,"followingCount":34,"followsCurrentUser":true}
+      ],
+      "deadlines": [
+        {"id":"xyz-deadline-1","title":"Semester tuition payment","date":"10th","month":"JUN","detail":"Installment requests go through the Finance Office."},
+        {"id":"xyz-deadline-2","title":"Research showcase submissions","date":"19th","month":"JUN","detail":"Share a project summary with your department."},
+        {"id":"xyz-deadline-3","title":"Scholarship review window","date":"26th","month":"JUN","detail":"Review eligibility before applying."}
+      ],
+      "drives": [
+        {"id":"drive-1","company":"Northstar Labs","role":"Product Intern","location":"Hybrid · 12 weeks","type":"Internship"},
+        {"id":"drive-2","company":"Fieldnote Studio","role":"Design Associate","location":"Remote · Entry level","type":"Open role"}
+      ],
+      "clubs": [
+        {"id":"club-robotics","name":"Robotics Circle","members":"142 members","initials":"RC","color":"blue"},
+        {"id":"club-literature","name":"Literature Forum","members":"74 members","initials":"LF","color":"teal"},
+        {"id":"club-founders","name":"Student Founders","members":"59 members","initials":"SF","color":"gold"}
+      ],
+      "classroom": {
+        "members": [
+          {"name":"Sam Example","role":"Student"},
+          {"name":"Jordan Sample","role":"Faculty"},
+          {"name":"Avery Sample","role":"Student"},
+          {"name":"Lee Sample","role":"Student"}
+        ],
+        "subjects": [
+          {
+            "id":"cse-301",
+            "name":"CS-301 Data Structures",
+            "facultyNames":["Jordan Sample"],
+            "channels":[
+              {"id":"xyz-cs301-general","name":"general","topic":"Questions and discussion for Data Structures.","unread":1,"messages":[
+                {"id":"xyz-cs301-g-1","author":"Sam Example","role":"Student","createdAt":"2026-12-27T10:15:00Z","text":"For the tree traversal lab, I am checking preorder and inorder output against the sample tree before implementing it.","upvotes":2,"voters":[],"replies":[{"id":"xyz-cs301-g-1-r1","author":"Avery Sample","role":"Student","createdAt":"2026-12-27T10:29:00Z","text":"That caught an ordering issue in my first draft too."}]}
+              ]},
+              {"id":"xyz-cs301-announcements","name":"announcements","type":"read_only","topic":"Official course updates and schedule changes.","unread":0,"messages":[
+                {"id":"xyz-cs301-a-1","author":"Jordan Sample","role":"Faculty","createdAt":"2026-12-27T08:20:00Z","text":"The graph algorithms review will take place in Lab 2 on Friday. The worksheet is in the course resources channel.","pinned":true,"upvotes":3,"voters":[],"replies":[]}
+              ]},
+              {"id":"xyz-cs301-assignments","name":"assignments","topic":"Assignment questions, clarifications, and due dates.","unread":0,"messages":[]},
+              {"id":"xyz-cs301-resources","name":"resources","topic":"Share course notes and useful references.","unread":0,"messages":[]}
+            ]
+          },
+          {
+            "id":"cse-304",
+            "name":"CS-304 Operating Systems",
+            "facultyNames":["Jordan Sample"],
+            "channels":[
+              {"id":"xyz-cs304-general","name":"general","topic":"Questions and discussion for Operating Systems.","unread":0,"messages":[
+                {"id":"xyz-cs304-g-1","author":"Lee Sample","role":"Student","createdAt":"2026-12-26T11:20:00Z","text":"I am reviewing deadlock prevention and avoidance. The resource-allocation examples helped me separate the two approaches.","upvotes":1,"voters":[],"replies":[]}
+              ]},
+              {"id":"xyz-cs304-announcements","name":"announcements","type":"read_only","topic":"Official course updates and schedule changes.","unread":0,"messages":[]},
+              {"id":"xyz-cs304-assignments","name":"assignments","topic":"Assignment questions, clarifications, and due dates.","unread":0,"messages":[]},
+              {"id":"xyz-cs304-resources","name":"resources","topic":"Share course notes and useful references.","unread":0,"messages":[]}
+            ]
+          },
+          {
+            "id":"mth-201",
+            "name":"MA-201 Linear Algebra",
+            "channels":[
+              {"id":"xyz-ma201-general","name":"general","topic":"Questions and discussion for Linear Algebra.","unread":0,"messages":[
+                {"id":"xyz-ma201-g-1","author":"Avery Sample","role":"Student","createdAt":"2026-12-25T09:45:00Z","text":"The rank-nullity theorem is clearer after drawing the domain and image dimensions side by side.","upvotes":2,"voters":[],"replies":[]}
+              ]},
+              {"id":"xyz-ma201-announcements","name":"announcements","type":"read_only","topic":"Official course updates and schedule changes.","unread":0,"messages":[]},
+              {"id":"xyz-ma201-assignments","name":"assignments","topic":"Assignment questions, clarifications, and due dates.","unread":0,"messages":[]},
+              {"id":"xyz-ma201-resources","name":"resources","topic":"Share course notes and useful references.","unread":0,"messages":[]}
+            ]
+          }
+        ],
+        "groups":[
+          {"id":"xyz-research-team","name":"research-team","creator":"Sam Example","creatorRole":"Student","topic":"Coordinate project reviews and campus research demos.","unread":2,"messages":[
+            {"id":"xyz-research-1","author":"Sam Example","role":"Student","createdAt":"2026-12-27T13:00:00Z","text":"The accessibility map prototype is ready for a short review. Please add feedback on the route legend before the next test.","upvotes":3,"voters":[],"replies":[]}
+          ]},
+          {"id":"xyz-placement-prep","name":"placement-prep","creator":"Sam Example","creatorRole":"Student","topic":"Peer practice for interviews and applications.","unread":0,"messages":[]},
+          {"id":"xyz-robotics-club","name":"robotics-club","creator":"Jordan Sample","creatorRole":"Faculty","topic":"Build sessions, component notes, and club updates.","unread":1,"messages":[
+            {"id":"xyz-robotics-1","author":"Jordan Sample","role":"Faculty","createdAt":"2026-12-26T15:30:00Z","text":"The robotics lab will host an open build session on Saturday. Bring a short list of components your team needs.","pinned":true,"upvotes":2,"voters":[],"replies":[]}
+          ]}
+        ]
+      }
+    }
+  }
+}

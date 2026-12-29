@@ -1,23 +1,35 @@
-from groq import Groq
-from dotenv import load_dotenv
-import os
+"""
+test_brain.py — CLI test script for CampusAid empathetic policy reasoning
+"""
+
 import json
+import os
+from dotenv import load_dotenv
+from groq import Groq
+
+
+def get_groq_model():
+    return os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip()
+
 
 load_dotenv()
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+api_key = os.getenv("GROQ_API_KEY")
+client = Groq(api_key=api_key) if api_key else None
 
 # Load knowledge base from JSON file
-with open("knowledge_base.json", "r") as f:
+with open("knowledge_base.json", "r", encoding="utf-8") as f:
     knowledge = json.load(f)
+
 
 # Convert JSON to readable policy text
 def build_policy_text(knowledge):
     policy_text = ""
     for key, section in knowledge.items():
         policy_text += f"\n{section['title'].upper()} (category: {section['category']}):\n"
-        for rule in section['rules']:
+        for rule in section["rules"]:
             policy_text += f"- {rule}\n"
     return policy_text
+
 
 college_policy = build_policy_text(knowledge)
 
@@ -49,12 +61,12 @@ Identify which category the question falls into:
 - MIXED: multiple categories at once
 
 STEP 3 — CHOOSE YOUR RESPONSE STYLE:
-- If emotion is CASUAL → respond briefly, friendly, to the point
-- If emotion is CONFUSED → explain clearly with simple steps
-- If emotion is STRESSED → acknowledge feeling FIRST, then guide
-- If emotion is FRUSTRATED → validate frustration, then offer realistic options
-- If emotion is DISTRESSED → lead with empathy, no info dump, gentle support
-- If emotion is CRISIS → IMMEDIATELY provide helpline numbers, express care, urge them to call NOW
+- If emotion is CASUAL -> respond briefly, friendly, to the point
+- If emotion is CONFUSED -> explain clearly with simple steps
+- If emotion is STRESSED -> acknowledge feeling FIRST, then guide
+- If emotion is FRUSTRATED -> validate frustration, then offer realistic options
+- If emotion is DISTRESSED -> lead with empathy, no info dump, gentle support
+- If emotion is CRISIS -> IMMEDIATELY provide helpline numbers, express care, urge them to call NOW
 
 ═══════════════════════════════════════════
 CORE RULES (NEVER BREAK THESE)
@@ -67,6 +79,7 @@ CORE RULES (NEVER BREAK THESE)
 5. For CRISIS situations, ALWAYS include: "Please call iCall Helpline 9152987821 or Vandrevala Foundation 1860-2662-345 right now. You don't have to go through this alone."
 6. Keep answers human, warm, and natural. Avoid robotic phrases like "As per the policy..."
 7. When relevant, end with a gentle follow-up question to keep the student engaged.
+8. Do not use emojis in responses.
 
 ═══════════════════════════════════════════
 COLLEGE POLICY DATABASE
@@ -84,7 +97,7 @@ Every response should leave them feeling: "Okay, I know what to do next. I'm not
 conversation_history = []
 
 print("=" * 50)
-print("Welcome to CampusAid 🎓")
+print("Welcome to CampusAid")
 print("Your AI companion for ABC College")
 print("Type 'exit' to quit")
 print("=" * 50)
@@ -92,32 +105,43 @@ print()
 
 # Conversation loop
 while True:
-    user_input = input("You: ").strip()
+    try:
+        user_input = input("You: ").strip()
+    except (EOFError, KeyboardInterrupt):
+        print("\nCampusAid: Goodbye!")
+        break
 
     if user_input.lower() == "exit":
-        print("CampusAid: Take care! All the best with your studies. 👋")
+        print("CampusAid: Take care! All the best with your studies.")
         break
 
     if not user_input:
         continue
 
+    if not client:
+        print("Error: Groq client is not configured. Set GROQ_API_KEY in .env.")
+        continue
+
     conversation_history.append({
         "role": "user",
-        "content": user_input
+        "content": user_input,
     })
 
-    response = client.chat.completions.create(
-        messages=[
-            {"role": "system", "content": system_prompt}
-        ] + conversation_history,
-        model="llama-3.1-8b-instant"
-    )
+    try:
+        response = client.chat.completions.create(
+            messages=[
+                {"role": "system", "content": system_prompt}
+            ] + conversation_history,
+            model=get_groq_model(),
+        )
 
-    reply = response.choices[0].message.content
+        reply = response.choices[0].message.content
 
-    conversation_history.append({
-        "role": "assistant",
-        "content": reply
-    })
+        conversation_history.append({
+            "role": "assistant",
+            "content": reply,
+        })
 
-    print(f"\nCampusAid: {reply}\n")
+        print(f"\nCampusAid: {reply}\n")
+    except Exception as e:
+        print(f"\nError: {e}\n")

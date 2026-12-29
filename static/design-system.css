@@ -13,56 +13,53 @@
 }
 
 :root {
-    /* Deep blue primary (matches dark mode aesthetic) */
-    --primary: #1e40af;
-    --primary-hover: #1e3a8a;
-    --primary-light: #eff6ff;
-    --success: #059669;
-    --warning: #d97706;
-    --danger: #dc2626;
-    --danger-light: #fef2f2;
-
-    /* Text — softer than pure black */
-    --text-primary: #1e293b;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
-    --text-light: #94a3b8;
-
-    /* Backgrounds — subtle warm tint */
-    --bg-page: #fafbfc;
-    --bg-card: #ffffff;
-    --bg-subtle: #f1f5f9;
-    --bg-hover: #f8fafc;
-
-    /* Borders */
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --border-focus: #1e40af;
-
-    /* Sidebar (deep navy — matches primary vibe) */
-    --sidebar-bg: #1e293b;
-    --sidebar-text: #ffffff;
-    --sidebar-text-muted: #cbd5e1;
-    --sidebar-text-dim: #64748b;
-    --sidebar-border: #334155;
-    --sidebar-border-strong: #475569;
-    --sidebar-hover: #334155;
-
-    /* Category colors */
-    --cat-academic-bg: #dbeafe;
-    --cat-academic-text: #1e40af;
-    --cat-financial-bg: #d1fae5;
-    --cat-financial-text: #065f46;
-    --cat-administrative-bg: #fef3c7;
-    --cat-administrative-text: #92400e;
-    --cat-emotional-bg: #fce7f3;
-    --cat-emotional-text: #9f1239;
-
-    /* Shadows — slightly stronger for depth */
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-    --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.12);
-    --shadow-focus: 0 0 0 3px rgba(30, 64, 175, 0.15);
+    color-scheme: light;
+    --primary: #111111;
+    --primary-hover: #303030;
+    --primary-contrast: #FFFFFF;
+    --action-primary: #1D4ED8;
+    --action-primary-hover: #1E40AF;
+    --action-primary-text: #FFFFFF;
+    --primary-light: #EFEFEF;
+    --success: #525252;
+    --warning: #525252;
+    --danger: #111111;
+    --danger-light: #EFEFEF;
+    --text-primary: #111111;
+    --text-secondary: #525252;
+    --text-muted: #737373;
+    --text-light: #737373;
+    --bg-page: #F7F7F7;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #EFEFEF;
+    --bg-hover: #EFEFEF;
+    --bg-input: #FFFFFF;
+    --bg-segment: #EFEFEF;
+    --bg-segment-active: #FFFFFF;
+    --border: #E2E2E2;
+    --border-strong: #BDBDBD;
+    --border-control: #D4D4D4;
+    --border-selected: #D4D4D4;
+    --border-focus: #525252;
+    --sidebar-bg: #FFFFFF;
+    --sidebar-text: #111111;
+    --sidebar-text-muted: #525252;
+    --sidebar-text-dim: #737373;
+    --sidebar-border: #E2E2E2;
+    --sidebar-border-strong: #BDBDBD;
+    --sidebar-hover: #EFEFEF;
+    --cat-academic-bg: #EFEFEF;
+    --cat-academic-text: #111111;
+    --cat-financial-bg: #EFEFEF;
+    --cat-financial-text: #111111;
+    --cat-administrative-bg: #EFEFEF;
+    --cat-administrative-text: #111111;
+    --cat-emotional-bg: #EFEFEF;
+    --cat-emotional-text: #111111;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-focus: none;
 
     /* Radius */
     --radius-sm: 6px;
@@ -86,60 +83,55 @@
     --transition: 0.2s ease;
 }
 
-/* ═══════════════════════════════════════════
-   DARK THEME OVERRIDES
-   Applied when <html> or <body> has [data-theme="dark"]
-   ═══════════════════════════════════════════ */
-
-[data-theme="dark"] {
-    /* Deep electric blue accent */
-    --primary: #3b82f6;
-    --primary-hover: #60a5fa;
-    --primary-light: #1e3a8a;
-
-    /* Text */
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --text-light: #64748b;
-
-    /* Pitch black backgrounds */
-    --bg-page: #000000;
-    --bg-card: #0a0a0a;
-    --bg-subtle: #171717;
-    --bg-hover: #1a1a1a;
-
-    /* Borders */
-    --border: #262626;
-    --border-strong: #404040;
-    --border-focus: #3b82f6;
-
-    /* Sidebar (even blacker than main) */
-    --sidebar-bg: #000000;
-    --sidebar-text: #f8fafc;
-    --sidebar-text-muted: #cbd5e1;
-    --sidebar-text-dim: #52525b;
-    --sidebar-border: #171717;
-    --sidebar-border-strong: #262626;
-    --sidebar-hover: #0a0a0a;
-
-    /* Category colors (darker) */
-    --cat-academic-bg: #1e3a8a;
-    --cat-academic-text: #bfdbfe;
-    --cat-financial-bg: #14532d;
-    --cat-financial-text: #a7f3d0;
-    --cat-administrative-bg: #78350f;
-    --cat-administrative-text: #fde68a;
-    --cat-emotional-bg: #831843;
-    --cat-emotional-text: #fbcfe8;
-
-    /* Shadows */
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
-    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.6);
-    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.7);
-    --shadow-focus: 0 0 0 3px rgba(59, 130, 246, 0.3);
-
-    --danger-light: #431a1a;
+/* Theme state is isolated to the root .dark class. */
+.dark {
+    color-scheme: dark;
+    --primary: #F5F5F5;
+    --primary-hover: #FFFFFF;
+    --primary-contrast: #0A0A0A;
+    --action-primary: #60A5FA;
+    --action-primary-hover: #93C5FD;
+    --action-primary-text: #0A0A0A;
+    --primary-light: #1F1F1F;
+    --success: #A3A3A3;
+    --warning: #A3A3A3;
+    --danger: #F5F5F5;
+    --danger-light: #1F1F1F;
+    --text-primary: #F5F5F5;
+    --text-secondary: #A3A3A3;
+    --text-muted: #737373;
+    --text-light: #737373;
+    --bg-page: #0A0A0A;
+    --bg-card: #141414;
+    --bg-subtle: #1F1F1F;
+    --bg-hover: #1F1F1F;
+    --bg-input: #1F1F1F;
+    --bg-segment: #1F1F1F;
+    --bg-segment-active: #141414;
+    --border: #2A2A2A;
+    --border-strong: #525252;
+    --border-control: #3A3A3A;
+    --border-selected: #3A3A3A;
+    --border-focus: #A3A3A3;
+    --sidebar-bg: #141414;
+    --sidebar-text: #F5F5F5;
+    --sidebar-text-muted: #A3A3A3;
+    --sidebar-text-dim: #737373;
+    --sidebar-border: #2A2A2A;
+    --sidebar-border-strong: #525252;
+    --sidebar-hover: #1F1F1F;
+    --cat-academic-bg: #1F1F1F;
+    --cat-academic-text: #F5F5F5;
+    --cat-financial-bg: #1F1F1F;
+    --cat-financial-text: #F5F5F5;
+    --cat-administrative-bg: #1F1F1F;
+    --cat-administrative-text: #F5F5F5;
+    --cat-emotional-bg: #1F1F1F;
+    --cat-emotional-text: #F5F5F5;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-focus: none;
 }
 
 /* Smooth theme transition */
@@ -161,7 +153,7 @@ body,
 body {
     background: var(--bg-page);
     color: var(--text-primary);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -182,7 +174,7 @@ body {
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
     text-decoration: none;
     line-height: 1;
     white-space: nowrap;
@@ -192,14 +184,17 @@ body {
     opacity: 0.5;
     cursor: not-allowed;
 }
+.btn:active:not(:disabled) {
+    transform: scale(.98);
+}
 
 .btn-primary {
-    background: var(--primary);
-    color: white;
+    background: var(--action-primary);
+    color: var(--action-primary-text);
 }
 
 .btn-primary:hover:not(:disabled) {
-    background: var(--primary-hover);
+    background: var(--action-primary-hover);
 }
 
 .btn-secondary {
@@ -214,12 +209,13 @@ body {
 }
 
 .btn-danger {
-    background: var(--danger);
-    color: white;
+    background: var(--primary);
+    color: var(--primary-contrast);
+    border: 1px dashed var(--border);
 }
 
 .btn-danger:hover:not(:disabled) {
-    background: #dc2626;
+    background: var(--primary-hover);
 }
 
 .btn-ghost {

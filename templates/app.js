@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const progressBar = document.getElementById("main-progress-bar");
     const completionPercentage = document.getElementById("completion-percentage");
     const milestoneCards = document.querySelectorAll(".milestone-card");
+
     // Pre-defined Scenario Data
     const conversations = {
         "attendance-fee": {
@@ -23,72 +24,79 @@ document.addEventListener("DOMContentLoaded", () => {
             botResponse: "You can file an official grievance ticket using our 'Grievance Support' menu. CampusAid will automatically categorize the mess quality issue and assign it to the Hostel Warden.\n\nA ticket number will be generated immediately, and you can track the warden's feedback and resolution progress in real-time."
         }
     };
+
     let typingTimer = null;
+
     // Initialize conversation with bot greeting
     function initChat() {
         chatMessagesContainer.innerHTML = "";
-        
+
         // Add default bot greeting
         appendMessage("bot", "Hello! I'm CampusAid, your AI-powered campus assistant. Select a scenario on the left to see how I process complex student queries.");
-        
+
         // Simulate a minor completion bar animation on load
         setTimeout(() => {
-            progressBar.style.width = "30%";
+            if (progressBar) {
+                progressBar.style.width = "30%";
+            }
         }, 500);
     }
+
     // Append standard message to UI
     function appendMessage(sender, text) {
         const messageDiv = document.createElement("div");
         messageDiv.classList.add("chat-message", sender);
-        
+
         const avatar = document.createElement("div");
         avatar.classList.add("avatar-wrapper");
-        avatar.innerText = sender === "user" ? "🎓" : "🤖";
-        
+        avatar.innerText = sender === "user" ? "You" : "Bot";
+
         const bubble = document.createElement("div");
         bubble.classList.add("message-bubble");
-        
+
         // Convert newlines to breaks for clean formatting
         bubble.innerHTML = text.replace(/\n/g, "<br>");
-        
+
         messageDiv.appendChild(avatar);
         messageDiv.appendChild(bubble);
         chatMessagesContainer.appendChild(messageDiv);
-        
+
         // Scroll to bottom
         chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
-        
+
         return bubble;
     }
+
     // Append typing loader indicator
     function appendTypingIndicator() {
         const messageDiv = document.createElement("div");
         messageDiv.classList.add("chat-message", "bot", "typing-indicator-wrapper");
-        
+
         const avatar = document.createElement("div");
         avatar.classList.add("avatar-wrapper");
-        avatar.innerText = "🤖";
-        
+        avatar.innerText = "Bot";
+
         const bubble = document.createElement("div");
         bubble.classList.add("message-bubble");
-        
+
         const loader = document.createElement("div");
         loader.classList.add("typing-dot-loader");
         loader.innerHTML = "<span></span><span></span><span></span>";
-        
+
         bubble.appendChild(loader);
         messageDiv.appendChild(avatar);
         messageDiv.appendChild(bubble);
         chatMessagesContainer.appendChild(messageDiv);
-        
+
         chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
         return messageDiv;
     }
+
     // Typewriter printout function
     function runTypewriter(element, text, speed = 15) {
         let index = 0;
         element.innerHTML = "";
-        
+
         return new Promise((resolve) => {
             function type() {
                 if (index < text.length) {
@@ -108,6 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
             type();
         });
     }
+
     // Trigger full scenario flow
     async function triggerScenario(scenarioKey) {
         // Clear any ongoing typewriter timers
@@ -116,64 +125,74 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         const data = conversations[scenarioKey];
         if (!data) return;
-        // Clear chat body and render greeting again (or just print selected scenario)
+
         chatMessagesContainer.innerHTML = "";
-        
+
         // 1. User sends message
         appendMessage("user", data.userQuery);
-        
+
         // Disable other buttons during execution
         scenarioButtons.forEach(btn => btn.setAttribute("disabled", "true"));
-        
-        // 2. Wait 800ms and show bot typing indicator
+
+        // 2. Wait 600ms and show bot typing indicator
         await new Promise(r => setTimeout(r, 600));
         const indicator = appendTypingIndicator();
-        
-        // 3. Wait 1200ms and replace typing indicator with typewriting response
+
+        // 3. Wait 1000ms and replace typing indicator with typewriting response
         await new Promise(r => setTimeout(r, 1000));
         if (indicator && indicator.parentNode) {
             indicator.parentNode.removeChild(indicator);
         }
-        
+
         const responseBubble = appendMessage("bot", "");
         await runTypewriter(responseBubble, data.botResponse);
-        
+
         // Re-enable controls
         scenarioButtons.forEach(btn => btn.removeAttribute("disabled"));
     }
+
     // Event listeners for scenario clicks
     scenarioButtons.forEach(button => {
         button.addEventListener("click", () => {
             // Remove active status from all and add to clicked
             scenarioButtons.forEach(btn => btn.classList.remove("active"));
             button.classList.add("active");
-            
+
             const scenario = button.getAttribute("data-scenario");
             triggerScenario(scenario);
         });
     });
+
     // Milestone completion interactive simulation
     milestoneCards.forEach((card, idx) => {
         card.addEventListener("click", () => {
-            // Toggle completed status for demo interactivity
             if (card.classList.contains("pending")) {
                 card.classList.remove("pending");
                 card.classList.add("completed");
-                card.innerHTML = card.innerHTML.replace(`<div class="milestone-number">0${idx+1}</div>`, `<div class="milestone-check">✓</div>`);
-                
+                card.innerHTML = card.innerHTML.replace(
+                    `<div class="milestone-number">0${idx + 1}</div>`,
+                    `<div class="milestone-check">Done</div>`
+                );
+
                 // Recalculate and update completion percentage dynamically
                 updateProgress();
             }
         });
     });
+
     function updateProgress() {
         const completedCount = document.querySelectorAll(".milestone-card.completed").length;
         const total = milestoneCards.length;
-        const percent = Math.round((completedCount / total) * 100);
-        
-        progressBar.style.width = `${percent}%`;
-        completionPercentage.innerText = `${percent}%`;
+        const percent = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+
+        if (progressBar) {
+            progressBar.style.width = `${percent}%`;
+        }
+        if (completionPercentage) {
+            completionPercentage.innerText = `${percent}%`;
+        }
     }
+
     // Scroll Fade-In animation observer
     const cards = document.querySelectorAll(".feature-card, .capability-node, .progress-container");
     const observerOptions = {
@@ -189,15 +208,17 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }, observerOptions);
+
     cards.forEach(card => {
         card.style.opacity = "0";
         card.style.transform = "translateY(25px)";
         card.style.transition = "opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)";
         revealObserver.observe(card);
     });
+
     // Start
     initChat();
-    
+
     // Automatically trigger first scenario shortly after load for visual wow factor
     setTimeout(() => {
         triggerScenario("attendance-fee");
