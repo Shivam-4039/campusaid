@@ -1,2 +1,5 @@
 .env
 venv/
+build-log.txt
+campusaid.db
+campusaid-diagnostic-report.txt

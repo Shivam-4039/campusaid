@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Campus internship drive</title>
+  <desc id="desc">Minimal editorial illustration of a student career and internship event.</desc>
+  <rect width="1200" height="675" fill="#e8ecef"/>
+  <rect x="70" y="72" width="1060" height="531" rx="18" fill="#f8f9fa" stroke="#394b5a" stroke-width="6"/>
+  <path d="M70 204h1060" stroke="#c1cbd2" stroke-width="4"/>
+  <rect x="122" y="113" width="18" height="46" rx="9" fill="#546b7c"/>
+  <text x="171" y="151" fill="#34495a" font-family="Arial,sans-serif" font-size="27" letter-spacing="5">CAREER SERVICES</text>
+  <text x="125" y="292" fill="#192b3a" font-family="Arial,sans-serif" font-size="57" font-weight="700">INTERNSHIP</text>
+  <text x="125" y="362" fill="#192b3a" font-family="Arial,sans-serif" font-size="57" font-weight="700">DRIVE</text>
+  <text x="128" y="417" fill="#596b78" font-family="Arial,sans-serif" font-size="25" letter-spacing="2">MEET · LEARN · BUILD</text>
+  <path d="M753 447h250V281l-125-82-125 82z" fill="#cbd4d8" stroke="#536775" stroke-width="7"/>
+  <path d="M809 446V323h138v123" fill="#eef1f1" stroke="#536775" stroke-width="7"/>
+  <path d="M841 350h30v42h-30zm48 0h30v42h-30z" fill="#9eafb8"/>
+  <path d="M698 446h360" stroke="#536775" stroke-width="8"/>
+  <circle cx="670" cy="371" r="28" fill="#b47e62"/>
+  <path d="M643 402h55l19 100h-93z" fill="#768a83"/>
+  <circle cx="1080" cy="423" r="27" fill="#856450"/>
+  <path d="M1054 452h54l17 82h-88z" fill="#b7a58a"/>
+</svg>

@@ -97,7 +97,8 @@
         "Respect for instructors and students.",
         "Careful and thorough preparation for and complete honesty in fulfilling assignments, writing papers, citing sources, and taking tests and examinations.",
         "Speaking to any student observed in violation of academic integrity, to discourage such violation. If this is not successful, reporting the violation to the instructor."
-      ]
+      ],
+      "status": "unlisted"
     },
     "cheating_policy": {
       "title": "Cheating Policy",
@@ -180,7 +181,8 @@
       "rules": [
         "The use of generative artificial intelligence tools should not be used in the completion of course assignments unless an instructor explicitly authorizes their use.",
         "Faculty members have the right to determine whether they would like to use generative artificial intelligence tools in their courses."
-      ]
+      ],
+      "status": "active"
     },
     "default_policy_on_generative_ai_tools": {
       "title": "Default Policy on Generative AI Tools",
@@ -316,6 +318,81 @@
       "rules": [
         "The American Psychological Association, Chicago Manual of Style, and the Modern Language Association have all responded to the use of AI tools by providing citation rules and examples."
       ]
+    },
+    "untitled_draft": {
+      "title": "Untitled draft",
+      "category": "academic",
+      "rules": [],
+      "status": "draft"
     }
-  }
+  },
+  "change_log": [
+    {
+      "timestamp": "2026-12-18T21:23:25Z",
+      "action": "unlisted",
+      "policy_key": "academic_integrity_policy",
+      "policy_title": "Academic Integrity Policy",
+      "before": {
+        "title": "Academic Integrity Policy",
+        "category": "academic",
+        "status": "active",
+        "rule_count": 9
+      },
+      "after": {
+        "title": "Academic Integrity Policy",
+        "category": "academic",
+        "status": "unlisted",
+        "rule_count": 9
+      }
+    },
+    {
+      "timestamp": "2026-12-18T21:23:15Z",
+      "action": "relisted",
+      "policy_key": "academic_integrity_policy_on_artificial_intelligence_technology",
+      "policy_title": "Academic Integrity Policy on Artificial Intelligence Technology",
+      "before": {
+        "title": "Academic Integrity Policy on Artificial Intelligence Technology",
+        "category": "academic",
+        "status": "unlisted",
+        "rule_count": 2
+      },
+      "after": {
+        "title": "Academic Integrity Policy on Artificial Intelligence Technology",
+        "category": "academic",
+        "status": "active",
+        "rule_count": 2
+      }
+    },
+    {
+      "timestamp": "2026-12-18T21:22:21Z",
+      "action": "created",
+      "policy_key": "untitled_draft",
+      "policy_title": "Untitled draft",
+      "before": null,
+      "after": {
+        "title": "Untitled draft",
+        "category": "academic",
+        "status": "draft",
+        "rule_count": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-18T20:29:50Z",
+      "action": "unlisted",
+      "policy_key": "academic_integrity_policy_on_artificial_intelligence_technology",
+      "policy_title": "Academic Integrity Policy on Artificial Intelligence Technology",
+      "before": {
+        "title": "Academic Integrity Policy on Artificial Intelligence Technology",
+        "category": "academic",
+        "status": "active",
+        "rule_count": 2
+      },
+      "after": {
+        "title": "Academic Integrity Policy on Artificial Intelligence Technology",
+        "category": "academic",
+        "status": "unlisted",
+        "rule_count": 2
+      }
+    }
+  ]
 }

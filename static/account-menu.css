@@ -1,0 +1,82 @@
+.account-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.account-dropdown {
+    position: absolute;
+    z-index: 120;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(300px, calc(100vw - 24px));
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card, var(--card));
+    color: var(--text-primary, var(--text));
+}
+
+.account-dropdown.hidden,
+.account-dropdown[hidden] {
+    display: none !important;
+}
+
+.account-dropdown-summary {
+    display: grid;
+    gap: 4px;
+    padding: 8px 12px 12px;
+}
+
+.account-dropdown-summary strong {
+    color: var(--text-primary, var(--text));
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.account-dropdown-summary span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.account-dropdown-divider {
+    height: 0;
+    margin: 4px;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+.account-menu-item {
+    width: 100%;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary, var(--text));
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.account-menu-item:hover {
+    background: var(--bg-subtle, var(--subtle));
+}
+
+.account-menu-item:active {
+    transform: scale(.98);
+}
+
+.account-menu-item.logout {
+    color: var(--danger, #B42318);
+}
+
+.account-menu-item svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    stroke-width: 1.5;
+}

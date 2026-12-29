@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ college.name }} | CampusAid</title>
+    <script>
+        if (localStorage.getItem("campusaid_theme") === "dark") document.documentElement.classList.add("dark");
+        window.fetch = new Proxy(window.fetch, {
+            apply(target, thisArg, args) {
+                const options = args[1] || {};
+                const method = (options.method || "GET").toUpperCase();
+                if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+                    options.headers = new Headers(options.headers || {});
+                    options.headers.set("X-CSRF-Token", document.querySelector('meta[name="csrf-token"]').content);
+                    args[1] = options;
+                }
+                return Reflect.apply(target, thisArg, args);
+            }
+        });
+        window.CAMPUSAID_USER = {{ user|tojson }};
+        window.CAMPUSAID_COLLEGE = {{ college|tojson }};
+        window.CAMPUSAID_INITIAL_VIEW = {{ initial_view|tojson }};
+    </script>
+    <link rel="stylesheet" href="/static/design-system.css">
+    <link rel="stylesheet" href="/static/lms.css">
+    <link rel="stylesheet" href="/static/account-menu.css">
+    {% if is_admin %}<link rel="stylesheet" href="/static/admin-policy.css">{% endif %}
+</head>
+<body class="lms-page">
+    <header class="topbar">
+        <div class="topbar-brand">
+            <button class="icon-button sidebar-toggle" id="sidebar-toggle" aria-label="Collapse sidebar" title="Collapse sidebar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+            </button>
+            <div class="college-lockup">
+                <span class="college-mark" id="college-mark" aria-hidden="true"></span>
+                <span class="college-name" id="college-name">{{ college.name }}</span>
+            </div>
+        </div>
+
+        <div class="topbar-center">
+            <div class="feed-switch" role="group" aria-label="Feed scope">
+                <button class="feed-switch-button active" data-scope="campus">My University</button>
+                <button class="feed-switch-button" data-scope="all">All Universities</button>
+            </div>
+            <label class="search-control" for="feed-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input id="feed-search" type="search" placeholder="Search posts, people, or drives" autocomplete="off">
+                <kbd>/</kbd>
+            </label>
+        </div>
+
+        <div class="topbar-actions">
+            <button class="icon-button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme"></button>
+            <button class="icon-button" id="notifications-button" aria-label="Notifications" title="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+                <span class="notification-dot" aria-hidden="true"></span>
+            </button>
+            <button class="icon-button" id="saved-button" aria-label="Saved posts" title="Saved posts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>
+            </button>
+            <div class="account-menu" id="account-menu">
+                <button class="profile-pill" id="profile-button" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-dropdown">
+                    <span class="avatar avatar-small" id="header-avatar"></span>
+                    <span class="profile-name" id="header-name">{{ user.name }}</span>
+                    <svg class="profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+                </button>
+                <div class="account-dropdown hidden" id="profile-dropdown" role="menu" aria-labelledby="profile-button">
+                    <div class="account-dropdown-summary">
+                        <strong id="account-menu-name">{{ user.name }}</strong>
+                        <span id="account-menu-role-college">{{ user.role|capitalize }} · {{ college.name }}</span>
+                    </div>
+                    <button class="account-menu-item" id="account-menu-profile" type="button" role="menuitem">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
+                        Profile
+                    </button>
+                    <button class="account-menu-item" id="account-menu-settings" type="button" role="menuitem">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z"/></svg>
+                        Settings
+                    </button>
+                    <hr class="account-dropdown-divider">
+                    <button class="account-menu-item logout" id="account-menu-logout" type="button" role="menuitem">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+                        Log Out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="workspace" id="workspace">
+        <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+            <div class="sidebar-section-label">Workspace</div>
+            <nav class="sidebar-nav">
+                <button class="nav-link active" data-view="feed">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg><span>Campus Feed</span>
+                </button>
+                <button class="nav-link" data-view="academics">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11.2V16c3 2.5 7 2.5 10 0v-4.8M21 9v6"/></svg><span>Academics</span>
+                </button>
+                <button class="nav-link" data-view="classroom" aria-label="Classroom" title="Classroom">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 9l2.5 2.5L16 7"/></svg><span>Classroom</span>
+                </button>
+                <button class="nav-link" data-view="messages" aria-label="Direct Messages" title="Direct Messages">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg><span>Direct Messages</span>
+                </button>
+                <button class="nav-link" data-view="fees">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg><span>Fee Portal</span>
+                </button>
+                <button class="nav-link" data-view="notices">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 13V8a2 2 0 0 1 2-2h10l4-3v18l-4-3H6a2 2 0 0 1-2-2v-3Z"/><path d="m8 14 2 5h4"/></svg><span>University Notices</span>
+                </button>
+                {% if is_admin %}
+                <button class="nav-link" data-view="policy" title="Policy Manager">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg><span>Policy Manager</span>
+                </button>
+                {% endif %}
+            </nav>
+            <div class="sidebar-bottom">
+                <button class="nav-link" id="help-button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.5 1.5c-1 1.2-2.1 1.2-2.1 3M12 17h.01"/></svg><span>Help Center</span>
+                </button>
+                <div class="sidebar-user">
+                    <span class="avatar" id="sidebar-avatar"></span>
+                    <span class="sidebar-user-copy"><strong id="sidebar-name">{{ user.name }}</strong><small id="sidebar-role">{{ user.role|capitalize }}</small></span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="main-content">
+            <div class="discovery-column">
+                <div class="feed-heading">
+                    <div><p class="eyebrow" id="feed-eyebrow">YOUR CAMPUS, CONNECTED</p><h1 id="feed-title">Campus Feed</h1></div>
+                    <button class="button button-outline compose-top-button" id="compose-focus">Create post</button>
+                </div>
+                <section class="stories-panel" aria-label="Stories">
+                    <div class="section-heading"><h2>Stories</h2></div>
+                    <div class="stories-tray" id="stories-tray"></div>
+                </section>
+                <section class="composer card" id="composer" aria-label="Create a post">
+                    <div class="composer-top">
+                        <span class="avatar" id="composer-avatar"></span>
+                        <button class="composer-prompt" id="composer-prompt">Share something with your campus community...</button>
+                    </div>
+                    <textarea id="post-content" maxlength="1200" aria-label="Post content" placeholder="What's happening on campus?"></textarea>
+                    <p class="form-error" id="post-error" role="alert" aria-live="polite"></p>
+                    <div class="composer-bottom">
+                        <label class="field-label inline-label" for="post-category">Post category</label>
+                        <select id="post-category" aria-label="Post category">
+                            <option value="Campus Life">Campus Life</option>
+                            <option value="Internships">Internships</option>
+                            <option value="Off-Campus Drives">Off-Campus Drives</option>
+                            <option value="Startups">Startups</option>
+                        </select>
+                        <button class="button button-primary" id="publish-post">Publish</button>
+                    </div>
+                </section>
+                <div class="filter-row" id="category-filters" role="group" aria-label="Filter posts"></div>
+                <div class="feed-list" id="feed-list" aria-live="polite"></div>
+            </div>
+
+            <aside class="utility-rail" aria-label="Campus updates">
+                <section class="utility-card card">
+                    <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Academic deadlines</h2></div><button class="icon-button" aria-label="More deadlines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+                    <div id="deadlines-list" class="utility-list"></div>
+                </section>
+                <section class="utility-card card">
+                    <div class="section-heading"><div><p class="eyebrow">OPPORTUNITIES</p><h2>Off-campus drives</h2></div></div>
+                    <div id="drives-list" class="utility-list"></div>
+                    <button class="text-button utility-link" data-view-link="feed" data-category="Off-Campus Drives">Explore opportunities <span aria-hidden="true">→</span></button>
+                </section>
+                <section class="utility-card card">
+                    <div class="section-heading"><div><p class="eyebrow">FIND YOUR PEOPLE</p><h2>Suggested clubs</h2></div></div>
+                    <div id="clubs-list" class="utility-list"></div>
+                </section>
+                <p class="rail-footer">A shared space for your university community.</p>
+            </aside>
+
+            <section class="classroom-workspace hidden" id="classroom-workspace" aria-label="University Collaboration Hub">
+                <div class="classroom-shell" id="classroom-shell">
+                    <aside class="classroom-channel-pane" id="classroom-channel-pane" aria-label="Subjects and channels">
+                        <header class="classroom-pane-heading">
+                            <div>
+                                <p class="eyebrow">COLLABORATION HUB</p>
+                                <h2>{{ college.name }}</h2>
+                            </div>
+                            <button class="icon-button classroom-mobile-channels" id="classroom-mobile-channels" type="button" aria-label="Close channels">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg>
+                            </button>
+                        </header>
+                        <nav class="classroom-channel-list" id="classroom-channel-list" aria-label="Classroom channels"></nav>
+                    </aside>
+
+                    <section class="classroom-conversation" aria-label="Channel discussion">
+                        <header class="classroom-header">
+                            <button class="icon-button classroom-open-channels" id="classroom-open-channels" type="button" aria-label="Open channels">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 9h4M13 13h4"/></svg>
+                            </button>
+                            <div class="classroom-channel-heading">
+                                <h2 id="classroom-active-channel">Select a channel</h2>
+                                <p id="classroom-channel-topic"></p>
+                            </div>
+                            <button class="icon-button" id="classroom-toggle-members" type="button" aria-label="Toggle members and pinned messages" title="Toggle members and pinned messages">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M17 14a5 5 0 0 1 4 5"/></svg>
+                            </button>
+                        </header>
+                        <div class="classroom-pinned-banner hidden" id="classroom-pinned-banner"></div>
+                        <div class="classroom-message-feed" id="classroom-message-feed" aria-live="polite"></div>
+                        <div class="classroom-readonly-notice hidden" id="classroom-readonly-notice" role="status">
+                            This announcement channel is read-only for students. Check back here for official course updates.
+                        </div>
+                        <form class="classroom-composer" id="classroom-composer">
+                            <div class="classroom-attachment-preview hidden" id="classroom-attachment-preview"></div>
+                            <p class="form-error classroom-message-error" id="classroom-message-error" role="alert" aria-live="polite"></p>
+                            <div class="classroom-composer-row">
+                                <button class="icon-button" id="classroom-attach" type="button" aria-label="Attach a sample PDF or note" title="Attach a sample PDF or note">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l8.5-8.5a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+                                </button>
+                                <textarea id="classroom-message-input" rows="1" maxlength="1200" placeholder="Message this channel" aria-label="Write a channel message"></textarea>
+                                <button class="button button-primary classroom-send" type="submit" aria-label="Send message">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                                    Send
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <aside class="classroom-members" id="classroom-members" aria-label="Channel members and pinned messages">
+                        <section class="classroom-drawer-section">
+                            <p class="eyebrow">PINNED</p>
+                            <div class="classroom-pinned-list" id="classroom-pinned-list"></div>
+                        </section>
+                        <section class="classroom-drawer-section">
+                            <p class="eyebrow">CHANNEL MEMBERS</p>
+                            <div class="classroom-group-invite-actions" id="classroom-group-invite-actions"></div>
+                            <div class="classroom-member-list" id="classroom-member-list"></div>
+                        </section>
+                    </aside>
+                </div>
+            </section>
+            <section class="direct-messages-workspace hidden" id="direct-messages-workspace" aria-label="Direct Messages">
+                <aside class="dm-inbox-pane card">
+                    <header class="dm-pane-heading">
+                        <div><p class="eyebrow">CAMPUS COMMUNITY</p><h2>Conversations</h2></div>
+                    </header>
+                    <div class="dm-conversation-list" id="dm-conversation-list" aria-label="Conversation list"></div>
+                </aside>
+                <section class="dm-thread-pane card" aria-label="Direct message thread">
+                    <header class="dm-thread-heading" id="dm-thread-heading">
+                        <span class="avatar" id="dm-thread-avatar"></span>
+                        <div class="dm-thread-contact">
+                            <strong id="dm-thread-name">Select a conversation</strong>
+                            <small id="dm-thread-handle"></small>
+                        </div>
+                        <button class="button button-outline dm-view-profile hidden" id="dm-view-profile" type="button">View profile</button>
+                    </header>
+                    <div class="dm-message-list" id="dm-message-list" aria-live="polite"></div>
+                    <form class="dm-compose-form" id="dm-compose-form">
+                        <input id="dm-message-input" maxlength="1200" autocomplete="off" placeholder="Write a message..." aria-label="Write a direct message" disabled>
+                        <button class="button button-primary" id="dm-send-button" type="submit" disabled>Send</button>
+                    </form>
+                </section>
+            </section>
+            {% if is_admin %}
+            <section class="policy-manager-workspace hidden" id="policy-manager-workspace" aria-label="Policy Manager">
+                {% include "admin.html" %}
+            </section>
+            {% endif %}
+        </main>
+    </div>
+
+    <div class="overlay hidden" id="modal-overlay">
+        <section class="dialog card" id="id-modal" role="dialog" aria-modal="true" aria-labelledby="id-title">
+            <button class="dialog-close icon-button" data-close-dialog aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            <p class="eyebrow">INSTITUTIONAL PROFILE</p><h2 id="id-title">Digital ID</h2>
+            <div class="profile-social-stats" aria-label="Social statistics">
+                <div><strong id="profile-post-count" class="tabular-nums">0</strong><span>Posts</span></div>
+                <div><strong id="profile-follower-count" class="tabular-nums">0</strong><span>Followers</span></div>
+                <div><strong id="profile-following-count" class="tabular-nums">0</strong><span>Following</span></div>
+            </div>
+            <div class="profile-modal-actions" id="profile-modal-actions">
+                <button class="button button-outline" id="profile-follow-button" type="button">Follow</button>
+                <button class="button button-outline" id="profile-request-button" type="button">Send Request</button>
+                <button class="button button-primary" id="profile-message-button" type="button">Message</button>
+            </div>
+            <div class="digital-id">
+                <div class="digital-id-head"><span class="college-mark" id="id-college-mark"></span><span id="id-college-name"></span></div>
+                <span class="avatar id-avatar" id="id-avatar"></span>
+                <h3 id="id-user-name"></h3><p id="id-user-handle"></p><span class="role-pill" id="id-user-role"></span>
+                <div class="id-meta"><span>Institution</span><strong id="id-college-short"></strong></div>
+                <div class="id-meta"><span>Campus ID</span><strong id="id-campus-code"></strong></div>
+                <div class="id-meta"><span>Email</span><strong id="id-email"></strong></div>
+                <div class="id-meta"><span>Academic standing</span><strong id="id-academic-standing"></strong></div>
+            </div>
+            <section class="suggested-connections" id="suggested-connections" aria-labelledby="suggested-connections-title">
+                <div class="section-heading">
+                    <div><p class="eyebrow">CAMPUS COMMUNITY</p><h3 id="suggested-connections-title">People on Campus</h3></div>
+                </div>
+                <div class="suggested-connection-list" id="suggested-connection-list"></div>
+            </section>
+        </section>
+        <section class="dialog card hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+            <button class="dialog-close icon-button" data-close-dialog aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            <p class="eyebrow">PREFERENCES</p><h2 id="settings-title">Settings</h2>
+            <div class="settings-grid">
+                <section class="settings-section">
+                    <h3>Appearance</h3>
+                    <div class="setting-row"><span>Theme</span><button class="button button-outline" id="settings-theme-toggle"></button></div>
+                </section>
+                <section class="settings-section">
+                    <h3>Account &amp; demo session</h3>
+                    <p class="settings-account"><strong id="settings-user-name"></strong><span id="settings-role-college"></span></p>
+                    {% if user.role != "admin" %}
+                    <label class="field-label" for="demo-user-switch">Demo identity</label>
+                    <select id="demo-user-switch">
+                        <option value="student">Alex Example · Student</option>
+                        <option value="faculty">Jordan Sample · Faculty</option>
+                        <option value="senior_faculty">Meera Example · Senior Faculty</option>
+                        <option value="hod">Casey Demo · Head of Department</option>
+                    </select>
+                    {% endif %}
+                    <button class="button button-outline full-button" id="reset-demo-data">Reset demo data</button>
+                </section>
+                <section class="settings-section">
+                    <h3>Preferences</h3>
+                    <label class="setting-toggle"><span>Campus announcements</span><input id="pref-announcements" type="checkbox"></label>
+                    <label class="setting-toggle"><span>Academic reminders</span><input id="pref-reminders" type="checkbox"></label>
+                </section>
+            </div>
+        </section>
+        <section class="dialog card hidden" id="notifications-modal" role="dialog" aria-modal="true" aria-labelledby="notifications-title">
+            <button class="dialog-close icon-button" data-close-dialog aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            <p class="eyebrow">CAMPUS UPDATES</p><h2 id="notifications-title">Notifications</h2><div id="notifications-content" class="dialog-content"></div>
+        </section>
+        <section class="dialog card hidden" id="saved-modal" role="dialog" aria-modal="true" aria-labelledby="saved-title">
+            <button class="dialog-close icon-button" data-close-dialog aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            <p class="eyebrow">YOUR COLLECTION</p><h2 id="saved-title">Saved posts</h2><div id="saved-content" class="dialog-content"></div>
+        </section>
+        <section class="dialog card hidden" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+            <button class="dialog-close icon-button" data-close-dialog aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            <p class="eyebrow">WE'RE HERE TO HELP</p><h2 id="help-title">Help Center</h2>
+            <div class="help-options"><button class="help-option" data-help="academics">Academic questions<span>Explore deadlines and course updates</span></button><button class="help-option" data-help="fees">Fee support<span>Find payment guidance and resources</span></button><button class="help-option" data-help="campusaid">Talk to CampusAid<span>Ask a policy question privately</span></button></div>
+        </section>
+        <section class="dialog card hidden" id="classroom-group-modal" role="dialog" aria-modal="true" aria-labelledby="classroom-group-title">
+            <button class="dialog-close icon-button" data-close-dialog aria-label="Close group dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            <p class="eyebrow">CAMPUS GROUPS</p>
+            <h2 id="classroom-group-title">Create a study group</h2>
+            <form id="classroom-group-form" class="classroom-group-form">
+                <label class="field-label" for="classroom-group-name">Group name</label>
+                <input id="classroom-group-name" maxlength="48" required placeholder="For example, Placement Prep">
+                <label class="field-label" for="classroom-group-topic">What is this group for?</label>
+                <input id="classroom-group-topic" maxlength="120" placeholder="Share a topic or goal">
+                <label class="field-label" for="classroom-group-visibility">Group visibility</label>
+                <select id="classroom-group-visibility">
+                    <option value="public">Public Club / Group</option>
+                    <option value="private">Private Study Group</option>
+                </select>
+                <p class="form-error" id="classroom-group-error" role="alert" aria-live="polite"></p>
+                <button class="button button-primary full-button" type="submit">Create Group</button>
+            </form>
+        </section>
+        <section class="dialog card hidden" id="classroom-join-modal" role="dialog" aria-modal="true" aria-labelledby="classroom-join-title">
+            <button class="dialog-close icon-button" data-close-dialog aria-label="Close invite dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            <p class="eyebrow">PRIVATE STUDY GROUP</p>
+            <h2 id="classroom-join-title">Join with Code</h2>
+            <form id="classroom-join-form" class="classroom-group-form">
+                <label class="field-label" for="classroom-join-code">Invite code</label>
+                <input id="classroom-join-code" maxlength="40" autocomplete="off" required placeholder="CS-XXXX-XXXX-XXXX">
+                <p class="form-error" id="classroom-join-error" role="alert" aria-live="polite"></p>
+                <button class="button button-primary full-button" type="submit">Join Group</button>
+            </form>
+        </section>
+        <section class="dialog card hidden" id="classroom-channel-modal" role="dialog" aria-modal="true" aria-labelledby="classroom-channel-title">
+            <button class="dialog-close icon-button" data-close-dialog aria-label="Close channel dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            <p class="eyebrow">SUBJECT CHANNEL</p>
+            <h2 id="classroom-channel-title">Add a channel</h2>
+            <p class="classroom-modal-context" id="classroom-channel-subject"></p>
+            <form id="classroom-channel-form" class="classroom-group-form">
+                <label class="field-label" for="classroom-channel-name">Channel name</label>
+                <input id="classroom-channel-name" maxlength="48" required placeholder="For example, midterm-prep">
+                <label class="field-label" for="classroom-channel-topic-input">One-line topic</label>
+                <input id="classroom-channel-topic-input" maxlength="120" placeholder="What belongs in this channel?">
+                <label class="field-label" for="classroom-channel-type">Channel type</label>
+                <select id="classroom-channel-type">
+                    <option value="open">Open Discussion</option>
+                    <option value="read_only">Read-Only Announcement</option>
+                </select>
+                <p class="form-error" id="classroom-channel-error" role="alert" aria-live="polite"></p>
+                <button class="button button-primary full-button" type="submit">Create Channel</button>
+            </form>
+        </section>
+        <section class="dialog card hidden" id="classroom-manage-modal" role="dialog" aria-modal="true" aria-labelledby="classroom-manage-title">
+            <button class="dialog-close icon-button" data-close-dialog aria-label="Close channel settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            <p class="eyebrow" id="classroom-manage-kind">CHANNEL SETTINGS</p>
+            <h2 id="classroom-manage-title">Edit channel</h2>
+            <form id="classroom-manage-form" class="classroom-group-form">
+                <label class="field-label" for="classroom-manage-name">Name</label>
+                <input id="classroom-manage-name" maxlength="48" required>
+                <label class="field-label" for="classroom-manage-topic">One-line topic</label>
+                <input id="classroom-manage-topic" maxlength="120">
+                <p class="form-error" id="classroom-manage-error" role="alert" aria-live="polite"></p>
+                <button class="button button-primary full-button" type="submit">Save Changes</button>
+            </form>
+        </section>
+        <section class="dialog card hidden" id="classroom-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="classroom-confirm-title">
+            <button class="dialog-close icon-button" data-close-dialog aria-label="Close confirmation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            <p class="eyebrow">CONFIRM ACTION</p>
+            <h2 id="classroom-confirm-title">Delete item?</h2>
+            <p class="classroom-confirm-copy" id="classroom-confirm-message"></p>
+            <div class="classroom-confirm-actions">
+                <button class="button button-outline" type="button" data-close-dialog>Cancel</button>
+                <button class="button button-primary classroom-danger-button" id="classroom-confirm-delete" type="button">Delete</button>
+            </div>
+        </section>
+        <section class="dialog card hidden" id="post-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="post-confirm-title">
+            <button class="dialog-close icon-button" data-close-dialog aria-label="Close confirmation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            <p class="eyebrow">CONFIRM ACTION</p>
+            <h2 id="post-confirm-title">Delete this post?</h2>
+            <p class="classroom-confirm-copy" id="post-confirm-message"></p>
+            <div class="classroom-confirm-actions">
+                <button class="button button-outline" type="button" data-close-dialog>Cancel</button>
+                <button class="button button-primary classroom-danger-button" id="post-confirm-delete" type="button">Delete Post</button>
+            </div>
+        </section>
+        <section class="dialog story-viewer-dialog hidden" id="story-viewer-modal" role="dialog" aria-modal="true" aria-labelledby="story-viewer-name">
+            <div class="story-progress" id="story-progress" aria-hidden="true"></div>
+            <header class="story-viewer-header">
+                <span class="story-viewer-avatar" id="story-viewer-avatar"></span>
+                <div><strong id="story-viewer-name"></strong><span id="story-viewer-label"></span></div>
+                <button class="dialog-close icon-button" data-close-dialog aria-label="Close story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+            </header>
+            <div class="story-frame" id="story-frame">
+                <button class="story-step story-previous" id="story-previous" aria-label="Previous story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m15 18-6-6 6-6"/></svg></button>
+                <div class="story-frame-art" aria-hidden="true">
+                    <svg viewBox="0 0 640 360" fill="none"><path d="M0 250h640v110H0z" fill="#D4D4D4"/><path d="M0 276h640v84H0z" fill="#A3A3A3"/><path d="M75 143h158v133H75z" fill="#F5F5F5"/><path d="M98 164h34v37H98zm58 0h34v37h-34zm-58 58h34v37H98zm58 0h34v37h-34z" fill="#737373"/><path d="M354 88h172v188H354z" fill="#D4D4D4"/><path d="M382 117h38v44h-38zm68 0h38v44h-38zm-68 70h38v44h-38zm68 0h38v44h-38z" fill="#737373"/><path d="M310 276v-68h46v68" fill="#525252"/><circle cx="285" cy="140" r="33" fill="#A3A3A3"/></svg>
+                </div>
+                <span class="story-play-mark hidden" id="story-play-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 6 10 6-10 6V6Z"/></svg></span>
+                <div class="story-frame-copy"><p id="story-frame-text"></p></div>
+                <button class="story-step story-next" id="story-next" aria-label="Next story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+        </section>
+    </div>
+
+    <button class="campusaid-launcher" id="campusaid-launcher" aria-label="Open CampusAid assistant" title="Ask CampusAid">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
+        <span>CampusAid</span>
+    </button>
+    <aside class="assistant-drawer" id="assistant-drawer" aria-label="CampusAid chat" aria-hidden="true">
+        <header class="assistant-header">
+            <span class="assistant-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M5.6 18.4l2.1-2.1M12 18v3M16.3 16.3l2.1 2.1M18 12h3M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>
+            </span>
+            <div><strong>CampusAid</strong><small id="assistant-college-label"></small></div>
+            <a class="icon-button assistant-expand" href="/chat" title="Open full chat" aria-label="Open full chat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h6v6M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            </a>
+            <button class="icon-button" id="assistant-reset" title="Start a new chat" aria-label="Start a new chat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 1-2.1-5"/></svg>
+            </button>
+            <button class="icon-button" id="assistant-close" aria-label="Close CampusAid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+        </header>
+        <div class="assistant-messages" id="assistant-messages" aria-live="polite"></div>
+        <div class="assistant-document hidden" id="assistant-document"><span id="assistant-document-name"></span><button id="assistant-remove-document" aria-label="Remove document"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+        <form class="assistant-composer" id="assistant-form">
+            <input id="assistant-file" type="file" accept=".pdf,application/pdf" hidden>
+            <button class="icon-button" id="assistant-upload" type="button" aria-label="Attach PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l8.5-8.5a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+            <input id="assistant-input" maxlength="4000" autocomplete="off" placeholder="Ask a campus question..." aria-label="Message CampusAid">
+            <button class="assistant-send" id="assistant-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+        </form>
+    </aside>
+    <script src="/static/lms.js" defer></script>
+</body>
+</html>
