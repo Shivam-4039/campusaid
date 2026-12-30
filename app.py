@@ -257,7 +257,7 @@ def enforce_request_security():
             message = "Sign in to continue."
             return jsonify({"status": "error", "error": message, "message": message}), 401
 
-    if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+    if path != "/auth/login" and request.method in {"POST", "PUT", "PATCH", "DELETE"}:
         supplied_token = request.headers.get("X-CSRF-Token") or request.form.get("csrf_token", "")
         expected_token = session.get("_csrf_token", "")
         if not supplied_token or not expected_token or not hmac.compare_digest(supplied_token, expected_token):

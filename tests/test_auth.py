@@ -75,6 +75,15 @@ class CampusAidAuthTests(unittest.TestCase):
             headers={"X-CSRF-Token": self.csrf},
         )
 
+    def test_login_does_not_require_a_pre_existing_csrf_session(self):
+        response = self.client.post(
+            "/auth/login",
+            json={"role": "student", "college_id": "abc_college", "password": ""},
+        )
+        self.assertEqual(response.status_code, 200)
+        with self.client.session_transaction() as browser_session:
+            self.assertTrue(browser_session["_csrf_token"])
+
     def test_state_changing_requests_require_csrf(self):
         self.set_session(role="student", college_id="abc_college")
         response = self.client.post("/reset")
